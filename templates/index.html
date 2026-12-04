@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>LEVEL UP</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<h1>LEVEL UP</h1>
+<p>Görevlerini tamamla, seviyeni yükselt!</p>
+<div class="gorev-alani">
+    <input type="text" id="gorevInput" placeholder="Yeni görevini yaz...">
+    <button onclick="gorevEkle()">Görev Ekle</button>
+    </div>
+    <div class="gorev-listesi" id="gorevListesi">
+    <h2>Görevlerim</h2>
+</div>
+<script>
+    let gorevler = [];
+window.onload = function() {
+    try {
+        gorevler = JSON.parse(localStorage.getItem("gorevler")) || [];
+    } catch {
+        gorevler = [];
+        localStorage.removeItem("gorevler");
+    }
+
+    gorevler.forEach(function(gorev) {
+        let yeniGorev = document.createElement("div");
+        yeniGorev.className = "gorev";
+
+        let onay = document.createElement("input");
+        onay.type = "checkbox";
+
+        let gorevYazi = document.createElement("span");
+        gorevYazi.innerText = gorev;
+
+        let silButonu = document.createElement("button");
+        silButonu.innerText = "Sil";
+
+        silButonu.onclick = function() {
+            yeniGorev.remove();
+
+            gorevler = gorevler.filter(function(g) {
+                return g !== gorev;
+            });
+
+            localStorage.setItem("gorevler", JSON.stringify(gorevler));
+        };
+
+        onay.onchange = function() {
+            if (onay.checked) {
+                gorevYazi.style.textDecoration = "line-through";
+                document.getElementById("gorevListesi").appendChild(yeniGorev);
+            } else {
+                gorevYazi.style.textDecoration = "none";
+            }
+        };
+
+        yeniGorev.appendChild(onay);
+        yeniGorev.appendChild(gorevYazi);
+        yeniGorev.appendChild(silButonu);
+
+        document.getElementById("gorevListesi").appendChild(yeniGorev);
+    });
+};
+function gorevEkle() {
+    let gorev = document.getElementById("gorevInput").value;
+
+    if (gorev.trim() === "") {
+        return;
+    }
+
+    gorevler.push(gorev);
+    localStorage.setItem("gorevler", JSON.stringify(gorevler));
+
+    let yeniGorev = document.createElement("div");
+    yeniGorev.className = "gorev";
+
+    let onay = document.createElement("input");
+    onay.type = "checkbox";
+
+    let gorevYazi = document.createElement("span");
+    gorevYazi.innerText = gorev;
+
+    let silButonu = document.createElement("button");
+    silButonu.innerText = "Sil";
+
+    silButonu.onclick = function() {
+    yeniGorev.remove();
+
+    gorevler = gorevler.filter(function(g) {
+        return g !== gorev;
+    });
+
+    localStorage.setItem("gorevler", JSON.stringify(gorevler));
+};
+
+    onay.onchange = function() {
+        if (onay.checked) {
+            gorevYazi.style.textDecoration = "line-through";
+            document.getElementById("gorevListesi").appendChild(yeniGorev);
+        } else {
+            gorevYazi.style.textDecoration = "none";
+        }
+    };
+
+    yeniGorev.appendChild(onay);
+    yeniGorev.appendChild(gorevYazi);
+    yeniGorev.appendChild(silButonu);
+
+    document.getElementById("gorevListesi").appendChild(yeniGorev);
+}
+</script>
+</body>
+</html>
